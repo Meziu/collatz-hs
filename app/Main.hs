@@ -1,5 +1,4 @@
 import Control.DeepSeq (deepseq)
-import Data.Function.Memoize (memoize)
 
 -- Collatz sequence length calculator.
 -- Given a whole number, returns the number of steps needed
@@ -10,10 +9,7 @@ collatz x
   | even x = 1 + collatz (div x 2)
   | otherwise = 1 + collatz (3 * x + 1)
 
-collatz_mem :: Int -> Int
-collatz_mem = memoize collatz
-
 main :: IO ()
 main = do
-  map collatz [1 :: Int .. 1000000] `deepseq` return ()
+  map collatz [1 :: Int .. 30000000] `deepseq` return ()
   putStrLn "Finished"
